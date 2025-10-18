@@ -1,0 +1,23 @@
+/* src/style.css */
+
+@import "tailwindcss";
+
+/* ✅ Format benar untuk Tailwind v4 (CSS Custom Properties)
+  Kita definisikan "token" warna kita di sini.
+*/
+@theme {
+  --color-putih-dasar: #ffffff;
+  --color-abu-muda:    #f4f7f6;
+  --color-abu-sedang:  #e5e7eb;
+  --color-abu-gelap:   #6b7280;
+  --color-hitam-teks:  #111827;
+}
+
+body {
+  /* Sekarang Tailwind akan otomatis membuat kelas 'bg-abu-muda'
+    dari variabel '--color-abu-muda' di atas. 
+    Perintah @apply ini sekarang akan valid.
+  */
+  @apply bg-abu-muda text-abu-gelap; 
+  font-family: 'Inter', sans-serif;
+}
