@@ -21,12 +21,32 @@ const routes = [
         name: 'Dashboard',
         component: DashboardView
       },
-      // Nanti kita akan tambahkan route lain di sini
-      // {
-      //   path: '/lokasi',
-      //   name: 'Manajemen Lokasi',
-      //   component: () => import('../views/LokasiView.vue') 
-      // },
+      {
+        path: '/lokasi',
+        name: 'Manajemen Lokasi',
+        // Gunakan dynamic import (lazy loading)
+        component: () => import('../views/LokasiView.vue') 
+      },
+      {
+        path: '/kategori',
+        name: 'Kategori Produk',
+        component: () => import('../views/KategoriView.vue') 
+      },
+      {
+        path: '/produk',
+        name: 'Manajemen Produk',
+        component: () => import('../views/ProdukView.vue') 
+      },
+      {
+        path: '/supplier',
+        name: 'Data Supplier',
+        component: () => import('../views/SupplierView.vue') 
+      },
+      {
+        path: '/penerimaan-barang',
+        name: 'Penerimaan Barang',
+        component: () => import('../views/PenerimaanBarangView.vue') 
+      },
     ]
   },
 ]

@@ -1,23 +1,28 @@
-/* src/style.css */
 
 @import "tailwindcss";
 
-/* ✅ Format benar untuk Tailwind v4 (CSS Custom Properties)
-  Kita definisikan "token" warna kita di sini.
-*/
 @theme {
-  --color-putih-dasar: #ffffff;
-  --color-abu-muda:    #f4f7f6;
-  --color-abu-sedang:  #e5e7eb;
-  --color-abu-gelap:   #6b7280;
-  --color-hitam-teks:  #111827;
+  --color-latar: #ffffff;       /* Putih susu / Sangat terang (bukan abu-abu) */
+  --color-dasar: #f9fafb;       /* Putih bersih untuk elemen "kaca" */
+  --color-aksen: #dc2626;       /* Merah (Tailwind red-600) sebagai aksen */
+  --color-aksen-hover: #b91c1c; /* Merah lebih gelap (red-700) untuk hover */
+  
+  --color-teks-utama: #111827;   /* Hitam pekat untuk teks penting */
+  --color-teks-sekunder: #4b5563; /* Abu-abu gelap untuk teks biasa */
+
+  --color-sukses: #16a34a;      /* Hijau (green-600) untuk notif sukses */
+  --color-error: var(--color-aksen); /* Pakai warna aksen (merah) untuk error */
 }
 
 body {
-  /* Sekarang Tailwind akan otomatis membuat kelas 'bg-abu-muda'
-    dari variabel '--color-abu-muda' di atas. 
-    Perintah @apply ini sekarang akan valid.
-  */
-  @apply bg-abu-muda text-abu-gelap; 
+  /* Terapkan warna latar "putih susu" ke seluruh aplikasi */
+  @apply bg-latar text-teks-sekunder; 
   font-family: 'Inter', sans-serif;
+}
+
+/* ✅ Utility Class untuk Efek Kaca (Glassmorphism)
+  Kita buat satu kelas agar konsisten
+*/
+.glass-effect {
+  @apply bg-dasar/70 backdrop-blur-lg border border-dasar/20 shadow-lg;
 }
